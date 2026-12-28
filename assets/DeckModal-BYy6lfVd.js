@@ -1,4 +1,4 @@
-import{g as K,a as re,E as ce}from"./expeditionSprites-DVkrYaWk.js";import{Z as B,K as N,t as l,aM as G,aa as q,a9 as Q,a8 as W,N as ne,aN as de,A as Y,H as J,y as L,g as ee,ac as pe,ad as ae,s as A,aO as ue,Q as j,z as ge}from"./index-BKcnfAxZ.js";import{r as te}from"./CcgCard-VVo_xSTp.js";function E(e){return`<img class="col-arrow-art ${e?"is-prev-art":""}" src="${ge.menuArrowRight}" alt="" draggable="false" />`}function fe(e){const t=ne[e];if(!t)return null;const r=de(t.animalId),u=N(B[t.animalId].biome);return{animalId:t.animalId,name:r?.name??t.name,title:r?.title??t.title,origin:l("deck.guardianOrigin",{island:t.island,biome:u}),lore:q(t.animalId),habit:G(t.animalId),badgeText:l("deck.badgePassenger")}}function he(e){const r=B[e].legendaryGroup==="mythical"?l("deck.groupMythical"):l("deck.groupAncient");return{animalId:e,name:W(e),title:Q(e),origin:`${N("edge")} · ${r}`,lore:q(e),habit:G(e),badgeText:l("deck.badgeLegendary")}}function me(e,t,r){const u=B[e],S=N(u.biome);return{animalId:e,name:W(e),title:Q(e),origin:r>0?l("deck.originCount",{biome:S,count:r}):S,lore:q(e),habit:G(e),badgeText:t?l("deck.badgeGolden"):u.legendary?l("deck.badgeLegendary"):l("deck.badgeBestiary"),golden:t,count:r}}function be(e,t,r,u){const S=B[t.animalId],v=N(S.biome),C=q(t.animalId)||t.lore;e.innerHTML=`
+import{g as K,a as re,E as ce}from"./expeditionSprites-eqQapfzb.js";import{Z as M,K as N,t as l,aN as G,ab as q,a9 as Q,a8 as W,N as ne,aO as de,A as Y,H as J,y as L,g as ee,ad as pe,ae,s as A,aP as ue,Q as j,z as ge}from"./index-D4LTXXn2.js";import{r as te}from"./CcgCard-DDeHJ-6j.js";function E(e){return`<img class="col-arrow-art ${e?"is-prev-art":""}" src="${ge.menuArrowRight}" alt="" draggable="false" />`}function fe(e){const t=ne[e];if(!t)return null;const r=de(t.animalId),u=N(M[t.animalId].biome);return{animalId:t.animalId,name:r?.name??t.name,title:r?.title??t.title,origin:l("deck.guardianOrigin",{island:t.island,biome:u}),lore:q(t.animalId),habit:G(t.animalId),badgeText:l("deck.badgePassenger")}}function he(e){const r=M[e].legendaryGroup==="mythical"?l("deck.groupMythical"):l("deck.groupAncient");return{animalId:e,name:W(e),title:Q(e),origin:`${N("edge")} · ${r}`,lore:q(e),habit:G(e),badgeText:l("deck.badgeLegendary")}}function me(e,t,r){const u=M[e],S=N(u.biome);return{animalId:e,name:W(e),title:Q(e),origin:r>0?l("deck.originCount",{biome:S,count:r}):S,lore:q(e),habit:G(e),badgeText:t?l("deck.badgeGolden"):u.legendary?l("deck.badgeLegendary"):l("deck.badgeBestiary"),golden:t,count:r}}function be(e,t,r,u){const S=M[t.animalId],v=N(S.biome),C=q(t.animalId)||t.lore;e.innerHTML=`
     <div class="modal-backdrop col-zoom-backdrop" id="papyrusBackdrop" style="${ee()}${K()}">
       ${J}
       <div class="col-zoom-shell" role="dialog" aria-modal="true" aria-label="${t.name}">
@@ -40,10 +40,10 @@ import{g as K,a as re,E as ce}from"./expeditionSprites-DVkrYaWk.js";import{Z as 
               <p>${c}</p>
             </div>
           </div>
-        `}}if(s.isSpread){const c=s.cardsPerPage,M=p.slice(0,c),D=p.slice(c,c*2);return{totalPages:d,html:`
+        `}}if(s.isSpread){const c=s.cardsPerPage,B=p.slice(0,c),D=p.slice(c,c*2);return{totalPages:d,html:`
           <div class="col-spread ${i}">
             <div class="col-page is-left">
-              ${H(M,c)}
+              ${H(B,c)}
             </div>
             <div class="col-spine" aria-hidden="true"></div>
             <div class="col-page is-right">
@@ -77,7 +77,7 @@ import{g as K,a as re,E as ce}from"./expeditionSprites-DVkrYaWk.js";import{Z as 
       >
         ${j(f,"col-gold-star-img")}
       </button>
-    `,c=g>0,M=g<n-1,D=s.rows===1?"is-single-row":"is-two-row";e.innerHTML=`
+    `,c=g>0,B=g<n-1,D=s.rows===1?"is-single-row":"is-two-row";e.innerHTML=`
       <div class="col-screen" id="deckBackdrop" style="${ee()}${K()}" role="dialog" aria-modal="true" aria-label="${l("common.bestiaryAria")}">
         ${J}
         <div class="col-table-backdrop" aria-hidden="true"></div>
@@ -124,7 +124,7 @@ import{g as K,a as re,E as ce}from"./expeditionSprites-DVkrYaWk.js";import{Z as 
                   <div class="col-book-footer">
                     <button type="button" class="col-foot-arrow is-prev" id="colFootPrev" ${c?"":"disabled"} aria-label="${l("common.back")}">${E(!0)}</button>
                     <span class="col-page-pill">${l("deck.pageCounter",{page:g+1,total:n})}</span>
-                    <button type="button" class="col-foot-arrow is-next" id="colFootNext" ${M?"":"disabled"} aria-label="${l("common.next")}">${E(!1)}</button>
+                    <button type="button" class="col-foot-arrow is-next" id="colFootNext" ${B?"":"disabled"} aria-label="${l("common.next")}">${E(!1)}</button>
                   </div>
                 </div>
               </div>
@@ -133,7 +133,7 @@ import{g as K,a as re,E as ce}from"./expeditionSprites-DVkrYaWk.js";import{Z as 
                 type="button"
                 class="col-side-arrow is-next"
                 id="colSideNext"
-                ${M?"":"disabled"}
+                ${B?"":"disabled"}
                 aria-label="${l("deck.nextPageAria")}"
               >${E(!1)}</button>
             </div>
