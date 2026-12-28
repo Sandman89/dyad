@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>Билет на Ковчег — доступ по паролю</title>
+  <title>Ark Ticket — доступ по паролю</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -101,9 +101,27 @@
       font-weight: 700;
       color: #ff9c8a;
     }
-    .shake {
-      animation: shake 0.32s ease;
+    .gate-boot {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #ffeec2;
+      font-size: 15px;
+      font-weight: 800;
     }
+    .gate-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 238, 194, 0.25);
+      border-top-color: #ffd97a;
+      animation: spin 0.75s linear infinite;
+    }
+    body.is-auto .gate-card { display: none; }
+    body.is-auto .gate-boot { display: flex; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .shake { animation: shake 0.32s ease; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -112,6 +130,10 @@
   </style>
 </head>
 <body>
+  <div class="gate-boot" id="gateBoot">
+    <div class="gate-spinner"></div>
+    <div>Открываем Ковчег…</div>
+  </div>
   <main class="gate-card" id="gateCard">
     <span class="gate-badge">Прототип · Доступ по паролю</span>
     <h1>Билет на Ковчег</h1>
@@ -126,12 +148,9 @@
   <script>
     (function () {
       const STORAGE_KEY = 'dyad_ark_pass_v1';
-      const SALT_B64 = "/PK9dU+KxCvmOr6toairvw==";
-      const IV_B64 = "OKrDksaTMgRJZEGq";
+      const SALT_B64 = "8UfI4W4Qg9uaptaI3V69OA==";
       const ITERATIONS = 100000;
-      const PAYLOAD_B64 = "";
-      const PAYLOAD_PARTS = ["./payload.0.bin?v=a92b787fcc","./payload.1.bin?v=a92b787fcc","./payload.2.bin?v=a92b787fcc","./payload.3.bin?v=a92b787fcc","./payload.4.bin?v=a92b787fcc","./payload.5.bin?v=a92b787fcc"];
-      let cachedCipherBytes = null;
+      const BUILD_TAG = "4d73443c54";
 
       function b64ToBytes(b64) {
         const bin = atob(b64);
@@ -140,44 +159,15 @@
         return bytes;
       }
 
-      async function loadCipherBytes() {
-        if (cachedCipherBytes) return cachedCipherBytes;
-        if (PAYLOAD_PARTS.length > 0) {
-          const bufs = await Promise.all(
-            PAYLOAD_PARTS.map(async function (url) {
-              const res = await fetch(url);
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              return new Uint8Array(await res.arrayBuffer());
-            })
-          );
-          let total = 0;
-          for (let i = 0; i < bufs.length; i++) total += bufs[i].length;
-          const merged = new Uint8Array(total);
-          let offset = 0;
-          for (let i = 0; i < bufs.length; i++) {
-            merged.set(bufs[i], offset);
-            offset += bufs[i].length;
-          }
-          cachedCipherBytes = merged;
-          return merged;
-        }
-        cachedCipherBytes = b64ToBytes(PAYLOAD_B64);
-        return cachedCipherBytes;
-      }
-
-      async function decryptWithPassword(pass) {
-        const enc = new TextEncoder();
-        const [cipherBytes, keyMaterial] = await Promise.all([
-          loadCipherBytes(),
-          crypto.subtle.importKey(
-            'raw',
-            enc.encode(pass),
-            { name: 'PBKDF2' },
-            false,
-            ['deriveKey']
-          )
-        ]);
-        const aesKey = await crypto.subtle.deriveKey(
+      async function deriveRawKey(pass) {
+        const keyMaterial = await crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(pass),
+          { name: 'PBKDF2' },
+          false,
+          ['deriveBits']
+        );
+        const bits = await crypto.subtle.deriveBits(
           {
             name: 'PBKDF2',
             salt: b64ToBytes(SALT_B64),
@@ -185,24 +175,74 @@
             hash: 'SHA-256'
           },
           keyMaterial,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
+          256
         );
-        const plainBuf = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: b64ToBytes(IV_B64) },
-          aesKey,
-          cipherBytes
-        );
-        const ds = new DecompressionStream('gzip');
-        const unzipped = await new Response(new Blob([plainBuf]).stream().pipeThrough(ds)).arrayBuffer();
-        return new TextDecoder().decode(unzipped);
+        return new Uint8Array(bits);
       }
 
-      function mountDecrypted(html) {
-        document.open();
-        document.write(html);
-        document.close();
+      async function verifyKeyWithAppHtml(rawKey) {
+        const res = await fetch('./enc/app.html.enc?v=' + BUILD_TAG, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const iv = bytes.subarray(1, 13);
+        const cipher = bytes.subarray(13);
+        const aesKey = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+        await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, cipher);
+      }
+
+      function waitWorkerActivated(worker) {
+        return new Promise((resolve) => {
+          if (!worker || worker.state === 'activated' || worker.state === 'redundant') {
+            resolve();
+            return;
+          }
+          worker.addEventListener('statechange', function onChange() {
+            if (worker.state === 'activated' || worker.state === 'redundant') {
+              worker.removeEventListener('statechange', onChange);
+              resolve();
+            }
+          });
+        });
+      }
+
+      async function ensureServiceWorker() {
+        if (!('serviceWorker' in navigator)) {
+          throw new Error('Браузер отключил Service Worker (откройте страницу в обычном окне)');
+        }
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        try { await reg.update(); } catch (_) {}
+        if (reg.installing) await waitWorkerActivated(reg.installing);
+        if (reg.waiting) await waitWorkerActivated(reg.waiting);
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          await new Promise((resolve) => {
+            const timer = setTimeout(resolve, 1500);
+            navigator.serviceWorker.addEventListener('controllerchange', function onCtrl() {
+              clearTimeout(timer);
+              navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+              resolve();
+            });
+          });
+        }
+        const target = navigator.serviceWorker.controller || reg.active;
+        if (!target) throw new Error('Service Worker не активировался');
+        return target;
+      }
+
+      function sendKeyToSw(worker, rawKey) {
+        return new Promise((resolve, reject) => {
+          const channel = new MessageChannel();
+          const timer = setTimeout(() => reject(new Error('Таймаут активации ключа')), 3000);
+          channel.port1.onmessage = (event) => {
+            clearTimeout(timer);
+            if (event.data && event.data.ok) {
+              resolve();
+            } else {
+              reject(new Error((event.data && event.data.error) || 'Не удалось сохранить ключ'));
+            }
+          };
+          worker.postMessage({ type: 'SET_KEY', rawKey, buildTag: BUILD_TAG }, [channel.port2]);
+        });
       }
 
       const form = document.getElementById('gateForm');
@@ -213,12 +253,18 @@
 
       async function tryUnlock(pass, silent) {
         btn.disabled = true;
-        errEl.textContent = silent ? 'Вход по сохранённому паролю…' : 'Расшифровка…';
+        errEl.textContent = silent ? 'Вход по сохранённому паролю…' : 'Проверка пароля…';
         try {
-          const html = await decryptWithPassword(pass);
+          const [rawKey, swWorker] = await Promise.all([
+            deriveRawKey(pass),
+            ensureServiceWorker()
+          ]);
+          await verifyKeyWithAppHtml(rawKey);
+          await sendKeyToSw(swWorker, rawKey);
           try { localStorage.setItem(STORAGE_KEY, pass); } catch (_) {}
-          mountDecrypted(html);
+          location.replace('./app.html' + location.search + location.hash);
         } catch (err) {
+          document.body.classList.remove('is-auto');
           btn.disabled = false;
           const isBadKey = err && err.name === 'OperationError';
           if (silent) {
@@ -227,7 +273,7 @@
               errEl.textContent = '';
               return;
             }
-            errEl.textContent = 'Ошибка загрузки: ' + (err && err.message ? err.message : String(err));
+            errEl.textContent = 'Ошибка запуска: ' + (err && err.message ? err.message : String(err));
             return;
           }
           errEl.textContent = isBadKey
@@ -249,7 +295,10 @@
 
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) tryUnlock(saved, true);
+        if (saved) {
+          document.body.classList.add('is-auto');
+          tryUnlock(saved, true);
+        }
       } catch (_) {}
     })();
   </script>
