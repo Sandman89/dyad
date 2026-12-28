@@ -18,7 +18,7 @@
     <link rel="preload" as="image" fetchpriority="high" href="./assets/backdrop-CFiZGxnt.webp" />
     <link rel="preload" as="image" fetchpriority="high" href="./assets/ark-BGo_XrNW.webp" />
     <link rel="preload" as="image" fetchpriority="high" href="./assets/water_edge-YLcBDyuv.webp" />
-      <link rel="modulepreload" crossorigin href="./assets/index-Czhf5sL7.js" />
+      <link rel="modulepreload" crossorigin href="./assets/index-B2-hqmV2.js" />
 <style id="dyadGateStyle">
     #dyadGateOverlay {
       position: fixed;
@@ -128,12 +128,12 @@
   <script src="./playgama-bridge.js" async></script>
 <div id="dyadGateOverlay" hidden>
     <main class="dyad-gate-card" id="gateCard">
-      <span class="dyad-gate-badge">Прототип · Доступ по паролю</span>
-      <h1>Билет на Ковчег</h1>
-      <p>Введите пароль от автора — браузер запомнит его для следующих открытий.</p>
+      <span class="dyad-gate-badge">Prototype · Password Required</span>
+      <h1>Ark Ticket</h1>
+      <p>Enter the preview password — your browser will remember it for next visits.</p>
       <form id="gateForm" autocomplete="off">
-        <input id="gateInput" type="password" placeholder="Пароль" autofocus required />
-        <button id="gateBtn" type="submit">Открыть игру</button>
+        <input id="gateInput" type="password" placeholder="Password" autofocus required />
+        <button id="gateBtn" type="submit">Open Game</button>
       </form>
       <div class="dyad-gate-error" id="gateError" role="alert"></div>
     </main>
@@ -142,7 +142,7 @@
     const STORAGE_KEY = 'dyad_ark_pass_v1';
     const PASS_SALT = "dyad-ark-gate-v3";
     const PASS_HASH = "1bcaa0fe99063b249501fd76730550a944e16b8f95ffdafe6697ced07de51078";
-    const ENTRY_SRC = "./assets/index-Czhf5sL7.js";
+    const ENTRY_SRC = "./assets/index-B2-hqmV2.js";
     const UNLOCK_ALL = false;
 
     if ('serviceWorker' in navigator) {
@@ -188,7 +188,7 @@
         try { localStorage.setItem(STORAGE_KEY, pass); } catch (_) {}
         bootGame();
       } else {
-        if (errEl) errEl.textContent = 'Неверный пароль';
+        if (errEl) errEl.textContent = 'Incorrect password';
         if (card) {
           card.classList.remove('dyad-gate-shake');
           void card.offsetWidth;
