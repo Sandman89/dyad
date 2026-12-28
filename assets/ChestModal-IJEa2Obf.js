@@ -1,4 +1,4 @@
-import{E as S,g as r}from"./expeditionSprites-eqQapfzb.js";import{K as T,i as u,p as f,t as s,z as m,g as n,Q as c,a8 as x,a9 as A,aa as w,ab as E,ac as C,ad as H,ae as B,s as D,aQ as v}from"./index-B2-hqmV2.js";import{r as G,b as M}from"./CcgCard-DlUNtsNu.js";function O(l,a,$,k=!1){const t=T(a.biome),h=S[a.biome],o=a.tier==="gold";a.animalId&&(u(a.animalId),f(a.animalId));const d=`${a.totalStars}/9`,y=()=>{const e=o?s("chest.goldTitle"):s("chest.normalTitle");l.innerHTML=`
+import{E as S,g as r}from"./expeditionSprites-eqQapfzb.js";import{K as T,i as u,p as f,t as s,z as m,g as n,Q as c,a8 as x,a9 as A,aa as w,ab as E,ac as C,ad as H,ae as B,s as D,aQ as v}from"./index-BOFd4UQm.js";import{r as G,b as M}from"./CcgCard-B0kkmzrn.js";function O(l,a,$,k=!1){const t=T(a.biome),h=S[a.biome],o=a.tier==="gold";a.animalId&&(u(a.animalId),f(a.animalId));const d=`${a.totalStars}/9`,y=()=>{const e=o?s("chest.goldTitle"):s("chest.normalTitle");l.innerHTML=`
       <div class="modal-backdrop" id="chestBackdrop" style="${n()}${r()}">
         <article class="chest-modal-card" role="dialog" aria-modal="true" aria-label="${e}">
           <h2 class="chest-modal-title">${e}</h2>
