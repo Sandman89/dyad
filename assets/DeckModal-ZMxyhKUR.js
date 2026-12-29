@@ -1,15 +1,15 @@
-/* empty css               */import{a2 as N,P as z,t as l,aP as G,ae as q,ac as Q,ab as K,R as re,aQ as ce,A as Z,D as W,E as L,b as J,ag as ne,ah as ee,s as E,aR as de,X as j,H as pe}from"./index-DQiWCNjC.js";import{g as ae,a as ue,E as ge}from"./expeditionSprites-BI1-T3kU.js";import{r as te}from"./CcgCard-BW6iVzT_.js";function A(e){return`<img class="col-arrow-art ${e?"is-prev-art":""}" src="${pe.menuArrowRight}" alt="" draggable="false" />`}function he(e){const t=re[e];if(!t)return null;const r=ce(t.animalId),u=z(N[t.animalId].biome);return{animalId:t.animalId,name:r?.name??t.name,title:r?.title??t.title,origin:l("deck.guardianOrigin",{island:t.island,biome:u}),lore:q(t.animalId),habit:G(t.animalId),badgeText:l("deck.badgePassenger")}}function we(e){const r=N[e].legendaryGroup==="mythical"?l("deck.groupMythical"):l("deck.groupAncient");return{animalId:e,name:K(e),title:Q(e),origin:`${z("edge")} · ${r}`,lore:q(e),habit:G(e),badgeText:l("deck.badgeLegendary")}}function me(e,t,r){const u=N[e],S=z(u.biome);return{animalId:e,name:K(e),title:Q(e),origin:r>0?l("deck.originCount",{biome:S,count:r}):S,lore:q(e),habit:G(e),badgeText:t?l("deck.badgeGolden"):u.legendary?l("deck.badgeLegendary"):l("deck.badgeBestiary"),golden:t,count:r}}function be(e,t,r,u){const S=N[t.animalId],v=z(S.biome),C=q(t.animalId)||t.lore;e.innerHTML=`
+/* empty css               */import{a4 as N,R as z,t as l,aQ as O,ag as q,ae as Q,ad as K,U as re,aR as ce,A as Y,H as W,G as L,b as J,ai as ne,aj as ee,s as A,aS as de,Z as j,I as pe}from"./index-Ctt5d9ab.js";import{g as ae,a as ue,E as ge}from"./expeditionSprites-BI1-T3kU.js";import{r as te}from"./CcgCard-COw8UOvy.js";function E(e){return`<img class="col-arrow-art ${e?"is-prev-art":""}" src="${pe.menuArrowRight}" alt="" draggable="false" />`}function he(e){const t=re[e];if(!t)return null;const r=ce(t.animalId),u=z(N[t.animalId].biome);return{animalId:t.animalId,name:r?.name??t.name,title:r?.title??t.title,origin:l("deck.guardianOrigin",{island:t.island,biome:u}),lore:q(t.animalId),habit:O(t.animalId),badgeText:l("deck.badgePassenger")}}function we(e){const r=N[e].legendaryGroup==="mythical"?l("deck.groupMythical"):l("deck.groupAncient");return{animalId:e,name:K(e),title:Q(e),origin:`${z("edge")} · ${r}`,lore:q(e),habit:O(e),badgeText:l("deck.badgeLegendary")}}function me(e,t,r){const u=N[e],P=z(u.biome);return{animalId:e,name:K(e),title:Q(e),origin:r>0?l("deck.originCount",{biome:P,count:r}):P,lore:q(e),habit:O(e),badgeText:t?l("deck.badgeGolden"):u.legendary?l("deck.badgeLegendary"):l("deck.badgeBestiary"),golden:t,count:r}}function be(e,t,r,u){const P=N[t.animalId],v=z(P.biome),C=q(t.animalId)||t.lore;e.innerHTML=`
     <div class="modal-backdrop col-zoom-backdrop" id="papyrusBackdrop" style="${J()}${ae()}">
       ${W}
       <div class="col-zoom-shell" role="dialog" aria-modal="true" aria-label="${t.name}">
         <button type="button" class="ccg-full-close-btn" id="papyrusCloseBtn" aria-label="${l("common.close")}">${L.close}</button>
 
         <div class="col-zoom-stage">
-          ${u?`<button type="button" class="col-zoom-nav is-prev" id="zoomPrevBtn" ${u.hasPrev?"":"disabled"} aria-label="${l("deck.prevCardAria")}">${A(!0)}</button>`:""}
+          ${u?`<button type="button" class="col-zoom-nav is-prev" id="zoomPrevBtn" ${u.hasPrev?"":"disabled"} aria-label="${l("deck.prevCardAria")}">${E(!0)}</button>`:""}
           <div class="col-zoom-card-wrap">
             ${te(t.animalId,{golden:t.golden,variant:"full",count:t.count,tag:"div"})}
           </div>
-          ${u?`<button type="button" class="col-zoom-nav is-next" id="zoomNextBtn" ${u.hasNext?"":"disabled"} aria-label="${l("deck.nextCardAria")}">${A(!1)}</button>`:""}
+          ${u?`<button type="button" class="col-zoom-nav is-next" id="zoomNextBtn" ${u.hasNext?"":"disabled"} aria-label="${l("deck.nextCardAria")}">${E(!1)}</button>`:""}
         </div>
 
         <aside class="col-zoom-note">
@@ -25,7 +25,7 @@
         <button type="button" class="exp-folio-launch-btn ccg-full-back-btn" id="papyrusOkBtn">${l("deck.backToCatalog")}</button>
       </div>
     </div>
-  `,ee(e),e.querySelector("#papyrusCloseBtn")?.addEventListener("click",r),e.querySelector("#papyrusOkBtn")?.addEventListener("click",r),e.querySelector("#zoomPrevBtn")?.addEventListener("click",()=>{E.playTap(),u?.onPrev()}),e.querySelector("#zoomNextBtn")?.addEventListener("click",()=>{E.playTap(),u?.onNext()}),e.querySelector("#papyrusBackdrop")?.addEventListener("click",y=>{y.target===y.currentTarget&&r()})}function ve(e){return l(`deck.tab.${e}`)}function V(){if(typeof window>"u")return{isSpread:!0,cols:2,rows:1,cardsPerPage:2};const e=window.innerWidth,t=window.innerHeight;return e>=1760&&t>=920?{isSpread:!0,cols:3,rows:2,cardsPerPage:6}:e>=1120?{isSpread:!0,cols:2,rows:1,cardsPerPage:2}:e>=640?{isSpread:!1,cols:2,rows:1,cardsPerPage:2}:{isSpread:!1,cols:1,rows:1,cardsPerPage:1}}function Pe(e,t,r,u){const S=new Set(t.discoveredAnimals),v=new Set(t.goldenAnimals??[]),C=t.animalCounts??{},y=Z.filter(a=>S.has(a.id));let k="all",f=!1,g=0,h=null,s=V(),w=null;const B=()=>y.filter(a=>!(f&&!v.has(a.id)||k!=="all"&&a.biome!==k)),R=()=>s.isSpread?s.cardsPerPage*2:s.cardsPerPage,le=()=>`
+  `,ee(e),e.querySelector("#papyrusCloseBtn")?.addEventListener("click",r),e.querySelector("#papyrusOkBtn")?.addEventListener("click",r),e.querySelector("#zoomPrevBtn")?.addEventListener("click",()=>{A.playTap(),u?.onPrev()}),e.querySelector("#zoomNextBtn")?.addEventListener("click",()=>{A.playTap(),u?.onNext()}),e.querySelector("#papyrusBackdrop")?.addEventListener("click",y=>{y.target===y.currentTarget&&r()})}function ve(e){return l(`deck.tab.${e}`)}function V(){if(typeof window>"u")return{isSpread:!0,cols:2,rows:1,cardsPerPage:2};const e=window.innerWidth,t=window.innerHeight;return e>=1760&&t>=920?{isSpread:!0,cols:3,rows:2,cardsPerPage:6}:e>=1120?{isSpread:!0,cols:2,rows:1,cardsPerPage:2}:e>=640?{isSpread:!1,cols:2,rows:1,cardsPerPage:2}:{isSpread:!1,cols:1,rows:1,cardsPerPage:1}}function Se(e,t,r,u){const P=new Set(t.discoveredAnimals),v=new Set(t.goldenAnimals??[]),C=t.animalCounts??{},y=Y.filter(a=>P.has(a.id));let k="all",f=!1,g=0,h=null,s=V(),w=null;const B=()=>y.filter(a=>!(f&&!v.has(a.id)||k!=="all"&&a.biome!==k)),R=()=>s.isSpread?s.cardsPerPage*2:s.cardsPerPage,le=()=>`
     <div class="col-empty-slot" aria-hidden="true">
       <span class="col-empty-mark">${L.paw}</span>
     </div>
@@ -56,7 +56,7 @@
             ${H(p,s.cardsPerPage)}
           </div>
         </div>
-      `}},se=()=>{window.removeEventListener("keydown",U),window.removeEventListener("resize",Y)},F=()=>{se(),r()},X=()=>{w=null;const a=e.querySelector("#colZoomLayer");a&&(a.innerHTML="")},x=a=>{const i=B();if(a<0||a>=i.length)return;const n=e.querySelector("#colZoomLayer");if(!n)return;w=a;const d=i[a],p=me(d.id,v.has(d.id),C[d.id]??0);be(n,p,()=>X(),{hasPrev:a>0,hasNext:a<i.length-1,onPrev:()=>x(a-1),onNext:()=>x(a+1)})},P=a=>{const i=R(),n=B().length,d=Math.max(1,Math.ceil(n/i)),p=g+a;p<0||p>=d||(E.playTap(),g=p,h=a>0?"next":"prev",I())},U=a=>{if(a.key==="Escape"){const i=e.querySelector("#colZoomLayer");w!==null||i&&i.innerHTML.length>0?X():F();return}if(w!==null){a.key==="ArrowLeft"&&x(w-1),a.key==="ArrowRight"&&x(w+1);return}a.key==="ArrowLeft"&&P(-1),a.key==="ArrowRight"&&P(1)},Y=()=>{const a=V();(a.isSpread!==s.isSpread||a.cols!==s.cols||a.rows!==s.rows||a.cardsPerPage!==s.cardsPerPage)&&(s=a,g=0,h=null,w===null&&I())},ie=a=>a==="all"?`<span class="col-tab-svg">${L.paw}</span>`:`<img class="col-tab-img" src="${ge[a]}" alt="" draggable="false" />`,I=()=>{const a=["all",...de.map(o=>o.id)],{html:i,totalPages:n}=oe();h=null;const d=a.map(o=>{const b=k===o,m=(o==="all"?y.length:y.filter(O=>O.biome===o).length)===0&&o!=="all",$=ve(o);return`
+      `}},se=()=>{window.removeEventListener("keydown",X),window.removeEventListener("resize",Z)},F=()=>{se(),r()},U=()=>{w=null;const a=e.querySelector("#colZoomLayer");a&&(a.innerHTML="")},x=a=>{const i=B();if(a<0||a>=i.length)return;const n=e.querySelector("#colZoomLayer");if(!n)return;w=a;const d=i[a],p=me(d.id,v.has(d.id),C[d.id]??0);be(n,p,()=>U(),{hasPrev:a>0,hasNext:a<i.length-1,onPrev:()=>x(a-1),onNext:()=>x(a+1)})},S=a=>{const i=R(),n=B().length,d=Math.max(1,Math.ceil(n/i)),p=g+a;p<0||p>=d||(A.playTap(),g=p,h=a>0?"next":"prev",I())},X=a=>{if(a.key==="Escape"){const i=e.querySelector("#colZoomLayer");w!==null||i&&i.innerHTML.length>0?U():F();return}if(w!==null){a.key==="ArrowLeft"&&x(w-1),a.key==="ArrowRight"&&x(w+1);return}a.key==="ArrowLeft"&&S(-1),a.key==="ArrowRight"&&S(1)},Z=()=>{const a=V();(a.isSpread!==s.isSpread||a.cols!==s.cols||a.rows!==s.rows||a.cardsPerPage!==s.cardsPerPage)&&(s=a,g=0,h=null,w===null&&I())},ie=a=>a==="all"?`<span class="col-tab-svg">${L.paw}</span>`:`<img class="col-tab-img" src="${ge[a]}" alt="" draggable="false" />`,I=()=>{const a=["all",...de.map(o=>o.id)],{html:i,totalPages:n}=oe();h=null;const d=a.map(o=>{const b=k===o,m=(o==="all"?y.length:y.filter(G=>G.biome===o).length)===0&&o!=="all",$=ve(o);return`
           <button
             type="button"
             class="col-tab ${b?"is-active":""} ${m?"is-muted":""}"
@@ -95,7 +95,7 @@
           <div class="exp-topbar-right col-topbar-stats">
             <div class="map-deck-plaque is-static-plaque" title="${l("deck.discoveredTitle")}">
               ${L.paw}
-              <span>${y.length}/${Z.length}</span>
+              <span>${y.length}/${Y.length}</span>
             </div>
             ${v.size>0?`<div class="map-deck-plaque is-static-plaque is-gold-stat" title="${l("deck.goldenTitle")}">${j(!0,"col-top-star-img")}<span>${v.size}</span></div>`:""}
           </div>
@@ -115,16 +115,16 @@
                 id="colSidePrev"
                 ${c?"":"disabled"}
                 aria-label="${l("deck.prevPageAria")}"
-              >${A(!0)}</button>
+              >${E(!0)}</button>
 
               <div class="col-book-cover" id="colBookTouch">
                 <div class="col-book-frame-overlay" aria-hidden="true"></div>
                 <div class="col-book-paper">
                   ${i}
                   <div class="col-book-footer">
-                    <button type="button" class="col-foot-arrow is-prev" id="colFootPrev" ${c?"":"disabled"} aria-label="${l("common.back")}">${A(!0)}</button>
+                    <button type="button" class="col-foot-arrow is-prev" id="colFootPrev" ${c?"":"disabled"} aria-label="${l("common.back")}">${E(!0)}</button>
                     <span class="col-page-pill">${l("deck.pageCounter",{page:g+1,total:n})}</span>
-                    <button type="button" class="col-foot-arrow is-next" id="colFootNext" ${M?"":"disabled"} aria-label="${l("common.next")}">${A(!1)}</button>
+                    <button type="button" class="col-foot-arrow is-next" id="colFootNext" ${M?"":"disabled"} aria-label="${l("common.next")}">${E(!1)}</button>
                   </div>
                 </div>
               </div>
@@ -135,10 +135,10 @@
                 id="colSideNext"
                 ${M?"":"disabled"}
                 aria-label="${l("deck.nextPageAria")}"
-              >${A(!1)}</button>
+              >${E(!1)}</button>
             </div>
           </div>
         </main>
         <div id="colZoomLayer"></div>
       </div>
-    `,ee(e),e.querySelector("#deckCloseBtn")?.addEventListener("click",F),e.querySelector("#colSidePrev")?.addEventListener("click",()=>P(-1)),e.querySelector("#colSideNext")?.addEventListener("click",()=>P(1)),e.querySelector("#colFootPrev")?.addEventListener("click",()=>P(-1)),e.querySelector("#colFootNext")?.addEventListener("click",()=>P(1)),e.querySelector("#colGoldToggle")?.addEventListener("click",()=>{E.playTap(),f=!f,g=0,h=null,I()}),e.querySelectorAll("[data-col-tab]").forEach(o=>{o.addEventListener("click",()=>{const b=o.dataset.colTab;!b||b===k||(E.playTap(),k=b,g=0,h=null,I())})}),e.querySelectorAll("[data-open-card]").forEach(o=>{o.addEventListener("click",()=>{const b=o.dataset.openCard,m=B().findIndex($=>$.id===b);m>=0&&(E.playTap(),x(m))})});const _=e.querySelector("#colBookTouch");if(_){let o=0,b=0;_.addEventListener("touchstart",T=>{const m=T.touches[0];m&&(o=m.clientX,b=m.clientY)},{passive:!0}),_.addEventListener("touchend",T=>{const m=T.changedTouches[0];if(!m)return;const $=m.clientX-o,O=m.clientY-b;Math.abs($)>48&&Math.abs($)>Math.abs(O)*1.4&&P($<0?1:-1)},{passive:!0})}};window.addEventListener("keydown",U),window.addEventListener("resize",Y),I()}export{me as buildAnimalCardEntry,he as buildGuardianPapyrusEntry,we as buildLegendaryPapyrusEntry,Pe as renderDeckModal,be as renderPapyrusSheetModal};
+    `,ee(e),e.querySelector("#deckCloseBtn")?.addEventListener("click",F),e.querySelector("#colSidePrev")?.addEventListener("click",()=>S(-1)),e.querySelector("#colSideNext")?.addEventListener("click",()=>S(1)),e.querySelector("#colFootPrev")?.addEventListener("click",()=>S(-1)),e.querySelector("#colFootNext")?.addEventListener("click",()=>S(1)),e.querySelector("#colGoldToggle")?.addEventListener("click",()=>{A.playTap(),f=!f,g=0,h=null,I()}),e.querySelectorAll("[data-col-tab]").forEach(o=>{o.addEventListener("click",()=>{const b=o.dataset.colTab;!b||b===k||(A.playTap(),k=b,g=0,h=null,I())})}),e.querySelectorAll("[data-open-card]").forEach(o=>{o.addEventListener("click",()=>{const b=o.dataset.openCard,m=B().findIndex($=>$.id===b);m>=0&&(A.playTap(),x(m))})});const _=e.querySelector("#colBookTouch");if(_){let o=0,b=0;_.addEventListener("touchstart",T=>{const m=T.touches[0];m&&(o=m.clientX,b=m.clientY)},{passive:!0}),_.addEventListener("touchend",T=>{const m=T.changedTouches[0];if(!m)return;const $=m.clientX-o,G=m.clientY-b;Math.abs($)>48&&Math.abs($)>Math.abs(G)*1.4&&S($<0?1:-1)},{passive:!0})}};window.addEventListener("keydown",X),window.addEventListener("resize",Z),I()}export{me as buildAnimalCardEntry,he as buildGuardianPapyrusEntry,we as buildLegendaryPapyrusEntry,Se as renderDeckModal,be as renderPapyrusSheetModal};
