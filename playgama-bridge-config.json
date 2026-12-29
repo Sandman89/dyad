@@ -1,13 +1,12 @@
 {
-  "gameName": "Ark Ticket",
   "platforms": {
     "playgama": {
-      "gameId": ""
+      "gameId": "cmy8smtwm0cb2mz0hc1mg1381"
     }
   },
   "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
     "interstitial": {
-      "minimumDelayBetweenInterstitial": 60,
       "placements": [
         { "id": "level_transition" },
         { "id": "level_next" },
