@@ -20,5 +20,9 @@
         { "id": "ark_rescue" }
       ]
     }
-  }
+  },
+  "leaderboards": [
+    { "id": "daily_ark_score", "playgama": "daily_ark_score", "yandex": "daily_ark_moves" },
+    { "id": "ark_collection", "playgama": "ark_collection", "yandex": "ark_collection" }
+  ]
 }
