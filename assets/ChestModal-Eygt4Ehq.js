@@ -1,4 +1,4 @@
-/* empty css               */import{Q as I,o as T,n as f,t as s,G as m,b as r,Y as n,af as u,ag as x,ah as A,aj as w,ak as E,al as C,s as G,ai as H,aS as v}from"./index-BzOjJaJ5.js";import{g as c,E as B}from"./expeditionSprites-BI1-T3kU.js";import{r as D,b as M}from"./CcgCard-Dxnr-fQu.js";function q(l,a,$,k=!1){const t=I(a.biome),h=B[a.biome],o=a.tier==="gold";a.animalId&&(T(a.animalId),f(a.animalId));const d=`${a.totalStars}/9`,y=()=>{const e=o?s("chest.goldTitle"):s("chest.normalTitle");l.innerHTML=`
+/* empty css               */import{Q as S,o as T,n as f,t as s,G as m,b as r,Y as n,af as u,ag as x,ah as A,aj as w,ak as E,al as C,s as G,ai as H,aY as v}from"./index-C1rQcxf4.js";import{g as c,E as B}from"./expeditionSprites-BI1-T3kU.js";import{r as D,b as M}from"./CcgCard-CeGlfKAB.js";function q(l,a,$,k=!1){const t=S(a.biome),h=B[a.biome],o=a.tier==="gold";a.animalId&&(T(a.animalId),f(a.animalId));const d=`${a.totalStars}/9`,y=()=>{const e=o?s("chest.goldTitle"):s("chest.normalTitle");l.innerHTML=`
       <div class="modal-backdrop" id="chestBackdrop" style="${r()}${c()}">
         <article class="chest-modal-card" role="dialog" aria-modal="true" aria-label="${e}">
           <h2 class="chest-modal-title">${e}</h2>
@@ -23,7 +23,7 @@
             <button type="button" class="exp-folio-launch-btn" id="chestDoneBtn">${s("chest.btnRetry")}</button>
           </article>
         </div>
-      `}else{const e=u(a.animalId),i=x(a.animalId),b=a.becameGold||a.kind!=="new_animal"?A(a.animalId):H(a.animalId),g=a.kind==="new_animal"?a.becameGold?s("chest.newGold"):s("chest.newPassenger"):a.kind==="gold_upgrade"?s("chest.goldUpgrade"):a.kind==="master"?s("chest.biomeMaster"):s("chest.familiar"),S=a.kind==="duplicate"?`<div class="hades-sub-note">${s("chest.duplicateNote",{animal:e})}</div>`:"";l.innerHTML=`
+      `}else{const e=u(a.animalId),i=x(a.animalId),b=a.becameGold||a.kind!=="new_animal"?A(a.animalId):H(a.animalId),g=a.kind==="new_animal"?a.becameGold?s("chest.newGold"):s("chest.newPassenger"):a.kind==="gold_upgrade"?s("chest.goldUpgrade"):a.kind==="master"?s("chest.biomeMaster"):s("chest.familiar"),I=a.kind==="duplicate"?`<div class="hades-sub-note">${s("chest.duplicateNote",{animal:e})}</div>`:"";l.innerHTML=`
         <div class="modal-backdrop hades-backdrop" id="chestBackdrop" style="${r()}${c()}">
           <div class="hades-scene ${a.becameGold?"is-gold-scene":""}" role="dialog" aria-modal="true" aria-label="${g}">
             <div class="hades-stage">
@@ -55,7 +55,7 @@
               </div>
               <div class="hades-dialogue-body">
                 ${b?`<blockquote class="hades-dialogue-text">${E(b)}</blockquote>`:""}
-                ${S}
+                ${I}
                 <div class="hades-dialogue-actions">
                   <button type="button" class="exp-folio-launch-btn hades-cta-btn" id="chestDoneBtn">${s("common.claim")}</button>
                 </div>
